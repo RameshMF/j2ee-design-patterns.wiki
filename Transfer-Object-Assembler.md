@@ -65,3 +65,209 @@ data composed of data from various business objects, such as:
 Step 1: Create Composite Transfer Object Class
 
 A Transfer Object Assembler pattern can be implemented to assemble this composite transfer object.
+
+```java
+public class ProjectDetailsData {
+    private ProjectTO projectData;
+    private ProjectManagerTO projectManagerData;
+    private Collection < TaskResourceTO > listOfTasks;
+
+    public ProjectDetailsData(ProjectTO projectData, ProjectManagerTO projectManagerData,
+        Collection < TaskResourceTO > listOfTasks) {
+        super();
+        this.projectData = projectData;
+        this.projectManagerData = projectManagerData;
+        this.listOfTasks = listOfTasks;
+    }
+}
+```
+
+The list of tasks in the _**ProjectDetailsData**_is a collection of _**TaskResourceTO**_ objects. The T_**askResourceTO**_ is a combination of _**TaskTO**_ and _**ResourceTO**_.
+
+Step 2: Create _**ResourceTO**_, _**taskTO**_ , _**ProjectTO**_ and _**ProjectManagerTO**_ transfer object classes.
+
+```java
+public class ResourceTO {
+    private String resourceId;
+    private String resourceName;
+    private String resourceEmail;
+    public String getResourceId() {
+        return resourceId;
+    }
+    public void setResourceId(String resourceId) {
+        this.resourceId = resourceId;
+    }
+    public String getResourceName() {
+        return resourceName;
+    }
+    public void setResourceName(String resourceName) {
+        this.resourceName = resourceName;
+    }
+    public String getResourceEmail() {
+        return resourceEmail;
+    }
+    public void setResourceEmail(String resourceEmail) {
+        this.resourceEmail = resourceEmail;
+    }
+}
+```
+
+```java
+public class TaskTO {
+ private String projectId;
+ private String taskId;
+ private String name;
+ private String description;
+ private Date startDate;
+ private Date endDate;
+ private String assignedResourceId;
+ public String getProjectId() {
+  return projectId;
+ }
+ public void setProjectId(String projectId) {
+  this.projectId = projectId;
+ }
+ public String getTaskId() {
+  return taskId;
+ }
+ public void setTaskId(String taskId) {
+  this.taskId = taskId;
+ }
+ public String getName() {
+  return name;
+ }
+ public void setName(String name) {
+  this.name = name;
+ }
+ public String getDescription() {
+  return description;
+ }
+ public void setDescription(String description) {
+  this.description = description;
+ }
+ public Date getStartDate() {
+  return startDate;
+ }
+ public void setStartDate(Date startDate) {
+  this.startDate = startDate;
+ }
+ public Date getEndDate() {
+  return endDate;
+ }
+ public void setEndDate(Date endDate) {
+  this.endDate = endDate;
+ }
+ public String getAssignedResourceId() {
+  return assignedResourceId;
+ }
+ public void setAssignedResourceId(String assignedResourceId) {
+  this.assignedResourceId = assignedResourceId;
+ }
+}
+```
+```java
+public class TaskResourceTO {
+    private String projectId;
+    private String taskId;
+    private String name;
+    private String description;
+    private Date startDate;
+    private Date endDate;
+    private TaskResourceTO assignedResource;
+    public String getProjectId() {
+        return projectId;
+    }
+    public void setProjectId(String projectId) {
+        this.projectId = projectId;
+    }
+    public String getTaskId() {
+        return taskId;
+    }
+    public void setTaskId(String taskId) {
+        this.taskId = taskId;
+    }
+    public String getName() {
+        return name;
+    }
+    public void setName(String name) {
+        this.name = name;
+    }
+    public String getDescription() {
+        return description;
+    }
+    public void setDescription(String description) {
+        this.description = description;
+    }
+    public Date getStartDate() {
+        return startDate;
+    }
+    public void setStartDate(Date startDate) {
+        this.startDate = startDate;
+    }
+    public Date getEndDate() {
+        return endDate;
+    }
+    public void setEndDate(Date endDate) {
+        this.endDate = endDate;
+    }
+    public TaskResourceTO getAssignedResource() {
+        return assignedResource;
+    }
+    public void setAssignedResource(TaskResourceTO assignedResource) {
+        this.assignedResource = assignedResource;
+    }
+}
+```
+```java
+public class ProjectManagerTO {
+
+    private String name;
+    private String address;
+    private String projects;
+    public String getName() {
+        return name;
+    }
+    public void setName(String name) {
+        this.name = name;
+    }
+    public String getAddress() {
+        return address;
+    }
+    public void setAddress(String address) {
+        this.address = address;
+    }
+    public String getProjects() {
+        return projects;
+    }
+    public void setProjects(String projects) {
+        this.projects = projects;
+    }
+
+}
+```
+```java
+public class ProjectTO {
+
+    private String projectId;
+    private String projectName;
+    private String projectDesc;
+    public String getProjectId() {
+        return projectId;
+    }
+    public void setProjectId(String projectId) {
+        this.projectId = projectId;
+    }
+    public String getProjectName() {
+        return projectName;
+    }
+    public void setProjectName(String projectName) {
+        this.projectName = projectName;
+    }
+    public String getProjectDesc() {
+        return projectDesc;
+    }
+    public void setProjectDesc(String projectDesc) {
+        this.projectDesc = projectDesc;
+    }
+}
+```
