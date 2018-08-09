@@ -89,3 +89,71 @@ The helper is implemented as a JavaBean. Using helpers results in a cleaner sepa
    </BODY>
 </HTML>
 ```
+
+The problem with this strategy is that it is difficult to effectively extract implementation details from the view.
+
+**Custom Tag Helper Strategy**
+
+The helper is implemented as a custom tag, which adapts the model for use by the view. Using the Custom Tag Helper strategy requires more upfront work than the JavaBean Helper strategy since custom tag development is moderately complicated.
+
+In this example, we are going to create a custom tag that prints the current date and time. We are performing action at the start of tag
+
+To create the Tag Handler, we are inheriting the TagSupport class and overriding its method doStartTag().To write data for the jsp, we need to use the JspWriter class.
+
+```java
+public class MyTagHandler extends TagSupport {
+    public int doStartTag() throws JspException {
+        JspWriter out = pageContext.getOut(); //returns the instance of JspWriter  
+        try {
+            out.print(Calendar.getInstance().getTime()); //printing date and time using JspWriter  
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+        return SKIP_BODY; //will not evaluate the body content of the tag  
+    }
+}
+```
+Let's create the TLD file. _**Tag Library Descriptor**_ (TLD) file contains information of tag and Tag Hander classes. It must be contained inside the _**WEB-INF**_ directory.
+
+```xml
+<?xml version="1.0" encoding="ISO-8859-1" ?>  
+<!DOCTYPE taglib  
+        PUBLIC "-//Sun Microsystems, Inc.//DTD JSP Tag Library 1.2//EN"  
+    "http://java.sun.com/j2ee/dtd/web-jsptaglibrary_1_2.dtd">  
+  
+<taglib>  
+  
+  <tlib-version>1.0</tlib-version>  
+  <jsp-version>1.2</jsp-version>  
+  <short-name>simple</short-name>  
+  <uri>http://tomcat.apache.org/example-taglib</uri>  
+  
+<tag>  
+<name>today</name>  
+<tag-class>com.javatpoint.sonoo.MyTagHandler</tag-class>  
+</tag>  
+</taglib> 
+```
+
+Create the JSP file and let's use the tag in our jsp file. Here, we are specifying the path of tld file directly. But it is recommended to use the uri name instead of the full path of tld file. We will learn about uri later.
+
+It uses _**taglib**_ directive to use the tags defined in the tld file.
+
+```xml
+<%@ taglib uri="WEB-INF/mytags.tld" prefix="m" %>  
+Current Date and Time is: <m:today/>
+```
+## Consequences
+* Improves application partitioning, reuse, and maintainability
+* Improves role separation
+* Eases testing
+* Helper usage mirrors scriptlets
+
+## Real world examples
+* [Structs tab libraries](https://people.apache.org/~germuska/struts-taglib/docs/tlddoc/overview-summary.html)
+* [Spring-form JSP Tag Library](https://docs.spring.io/spring/docs/4.2.x/spring-framework-reference/html/spring-form-tld.html)
+
+## References
+* [J2EE Design Patterns](http://www.amazon.com/J2EE-Design-Patterns-William-Crawford/dp/0596004273/ref=sr_1_2)
+* [Core J2EE Patterns: Best Practices and Design Strategies](https://www.amazon.in/Core-J2EE-Patterns-Practices-Strategies/dp/8177586718?tag=googinhydr18418-21&tag=googinkenshoo-21&ascsubtag=dd96a0fe-332d-495e-a94c-8f6f1cfaece6)
+
