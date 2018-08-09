@@ -16,6 +16,7 @@ This pattern is divided into a number of sections for simplicity like the proble
 
 ## Problem
 (_Problem section describes the design issues faced by the developer_)
+
 You want to avoid using protocol-specific system information outside of its relevant context.
 
 ## Forces
@@ -47,6 +48,7 @@ A _**Client**_ uses a _**ContextFactory**_ to create a _**ContextObject**_ using
 ## Sample code
 There are numerous strategies to implement a Context Object, so these strategies are grouped based on the type of Context Object being created.
 When a _**ContextObject**_ encapsulates request state, it is also referred to as a _**RequestContext.**_
+
 In the below example,_**HttpServletRequest**_ is a protocol-specific Request object and should have limited exposure within an application.
 The _**ContextFactory**_ creates a RequestContext_**(ContextObject)**_ and transfers state into it from the HttpServletRequest.
 The data in the RequestContext typically goes through an initial form-level validation at this point; for example, a check for empty fields or a check for a credit card number having the correct number of digits. As business processing is performed, the ContextObject state will typically go through the second round of validation that is business-related, such as whether a value is within an appropriate range.
