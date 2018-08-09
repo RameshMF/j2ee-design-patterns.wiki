@@ -64,9 +64,9 @@ This pattern is divided into a number of sections for simplicity like problem, f
 ## Source code samples
 View management is implemented using standard JSP tags, such as the _**<jsp:include>**_ tag. Using standard tags for managing the layout and composition of views is an easy strategy to implement.
 
-For example for** Standard Tag View Management Strategy :**
+For example for **Standard Tag View Management Strategy :**
 
-```html
+```jsp
 <html>
    <body>
       <jsp:include
@@ -103,7 +103,7 @@ Step 1: **Provide Dependency Configuration**
 </dependency>
 ```
 
-Step 2:** Define Tiles Layout Files**
+Step 2:**Define Tiles Layout Files**
 
 ```xml
 <tiles-definitions>
@@ -218,7 +218,7 @@ public class ApplicationConfiguration extends WebMvcConfigurerAdapter {
 
 Step 4: **Tiles Template Files**
 
-```html
+```xml
 <html>
     <head>
         <meta
