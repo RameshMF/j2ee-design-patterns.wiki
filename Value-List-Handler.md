@@ -215,7 +215,7 @@ public class ProjectListHandler extends ValueListHandler {
 }
 ```
 
-Step 3: Implementing _**Generic ValueListHandler Class**_
+Step 3: Implementing _**Generic ValueListHandler Class.**_
 
 The ValueListHandler is a generic iterator class that provides the iteration functionality.
 
