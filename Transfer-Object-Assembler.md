@@ -271,3 +271,44 @@ public class ProjectTO {
     }
 }
 ```
+
+Step 3: Implementing the Transfer Object Assembler.
+
+The _**ProjectDetailsAssembler**_ class that assembles the _**ProjectDetailsData**_ object here.
+
+```java
+public class ProjectDetailsAssembler {
+
+    public ProjectDetailsData getData(String projectId) {
+
+        // Construct the composite transfer object
+        // get project related information from database and set to ProjectDetailsData class object.
+        ProjectTO projectData = new ProjectTO();
+
+        // get ProjectManager info and add to ProjectDetailsData
+        ProjectManagerTO projectManagerData = new ProjectManagerTO();
+
+        // construct a new TaskResourceTO using Task and Resource data.
+        //get the Resource details from database.
+        // construct a list of TaskResourceTOs
+        Collection < TaskResourceTO > listOfTasks = new ArrayList < > ();
+
+
+        // Add Project Info to ProjectDetailsData
+        // Add ProjectManager info to ProjectDetailsData
+        ProjectDetailsData pData = new ProjectDetailsData(projectData, projectManagerData, listOfTasks);
+        return pData;
+    }
+}
+```
+
+## Consequences
+* Separates business logic, simplifies client logic
+* Reduces coupling between clients and the application model
+* Improves network performance
+* Improves client performance
+* Can introduce stale data
+
+## References
+[J2EE Design Patterns](http://www.amazon.com/J2EE-Design-Patterns-William-Crawford/dp/0596004273/ref=sr_1_2)
+[Core J2EE Patterns: Best Practices and Design Strategies](https://www.amazon.in/Core-J2EE-Patterns-Practices-Strategies/dp/8177586718?tag=googinhydr18418-21&tag=googinkenshoo-21&ascsubtag=dd96a0fe-332d-495e-a94c-8f6f1cfaece6)
