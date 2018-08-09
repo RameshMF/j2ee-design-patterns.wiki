@@ -1,6 +1,6 @@
 The _**Business Delegate pattern**_ adds an abstraction layer between presentation and business tiers. By using the pattern we gain loose coupling between the tiers and encapsulate knowledge about how to locate, connect to, and interact with the business objects that make up the application.
 
-_**Business Delegate Pattern**_is used to decouple presentation tier and business tier.
+_**Business Delegate Pattern**_ is used to decouple presentation tier and business tier.
 
 Let's discuss how _**Business Delegate Pattern**_ decouples presentation tier and business tier with a class diagram and source code.
 
@@ -69,6 +69,7 @@ public interface BusinessService {
 
 This is Service EJB implementation.
 
+```java
 public class EJBService implements BusinessService {
   @Override
   public void doProcessing() {
@@ -235,8 +236,8 @@ Use the Business Delegate pattern when
 * you want to encapsulate service lookups and service calls
 
 ## References
-* [J2EE Design Patterns](http://www.amazon.com/J2EE-Design-Patterns-William-Crawford/dp/0596004273/ref=sr_1_2)
-*[Core J2EE Patterns: Best Practices and Design Strategies, 2ehttp://www.corej2eepatterns.com](https://www.amazon.in/Core-J2EE-Patterns-Practices-Strategies/dp/8177586718?tag=googinhydr18418-21&tag=googinkenshoo-21&ascsubtag=dd96a0fe-332d-495e-a94c-8f6f1cfaece6) 
+ * [J2EE Design Patterns](http://www.amazon.com/J2EE-Design-Patterns-William-Crawford/dp/0596004273/ref=sr_1_2)
+*  [Core J2EE Patterns: Best Practices and Design Strategies, 2ehttp://www.corej2eepatterns.com](https://www.amazon.in/Core-J2EE-Patterns-Practices-Strategies/dp/8177586718?tag=googinhydr18418-21&tag=googinkenshoo-21&ascsubtag=dd96a0fe-332d-495e-a94c-8f6f1cfaece6) 
 
 View or download source code of this pattern on my Github repository.
 [https://github.com/RameshMF/j2ee-design-patterns](https://github.com/RameshMF/j2ee-design-patterns)
