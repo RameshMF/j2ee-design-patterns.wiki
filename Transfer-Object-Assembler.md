@@ -16,7 +16,7 @@ _(This section describes Lists the reasons and motivations that affect the probl
 * You want the clients to be independent of the complexity of model implementation, and you want to reduce coupling between the client and the business components.
 
 ## Solution
-(Here solution section describes the solution approach briefly and the solution elements in detail)
+_(Here solution section describes the solution approach briefly and the solution elements in detail)_
 
 Use a Transfer Object Assembler to build an application model as a composite Transfer Object. The Transfer Object Assembler aggregates multiple Transfer Objects from various business components and services and returns it to the client.
 
@@ -311,4 +311,5 @@ public class ProjectDetailsAssembler {
 
 ## References
 [J2EE Design Patterns](http://www.amazon.com/J2EE-Design-Patterns-William-Crawford/dp/0596004273/ref=sr_1_2)
+
 [Core J2EE Patterns: Best Practices and Design Strategies](https://www.amazon.in/Core-J2EE-Patterns-Practices-Strategies/dp/8177586718?tag=googinhydr18418-21&tag=googinkenshoo-21&ascsubtag=dd96a0fe-332d-495e-a94c-8f6f1cfaece6)
