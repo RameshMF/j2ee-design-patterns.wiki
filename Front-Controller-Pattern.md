@@ -28,9 +28,11 @@ Use a Front Controller as the initial point of contact for handling all related 
 ## Explanation
 
 **In plain words**
+
 The front controller design pattern is used to provide a centralized request handling mechanism so that all requests will be handled by a single handler. This handler can do the authentication/ authorization/ logging or tracking of request and then pass the requests to corresponding handlers. Following are the entities of this type of design pattern.
 
 **Wikipedia says**
+
 The front controller software design pattern is listed in several pattern catalogs and related to the design of web applications. It is "a controller that handles all requests for a website", which is a useful structure for web application developers to achieve the flexibility and reuse without code redundancy.
 
 ### Class Diagram
@@ -48,7 +50,7 @@ digram here
 
 **View -** A View represents the display returned to the client.
 
-**Source code**
+**### Source code**
 
 **Step 1 :** Create Views- HomeView, StudentView, ErrorView,DashboardView java classes.
 
@@ -182,6 +184,6 @@ Use the Front Controller pattern when
 
 ## References
 
-[J2EE Design Patterns](http://www.amazon.com/J2EE-Design-Patterns-William-Crawford/dp/0596004273/ref=sr_1_2)
-[Core J2EE Patterns: Best Practices and Design Strategies, J2EE](https://www.amazon.in/Core-J2EE-Patterns-Practices-Strategies/dp/8177586718?tag=googinhydr18418-21&tag=googinkenshoo-21&ascsubtag=dd96a0fe-332d-495e-a94c-8f6f1cfaece6)
-[http://www.corej2eepatterns.com](http://www.corej2eepatterns.com/BusinessDelegate.htm)
+* [J2EE Design Patterns](http://www.amazon.com/J2EE-Design-Patterns-William-Crawford/dp/0596004273/ref=sr_1_2)
+* [Core J2EE Patterns: Best Practices and Design Strategies, J2EE](https://www.amazon.in/Core-J2EE-Patterns-Practices-Strategies/dp/8177586718?tag=googinhydr18418-21&tag=googinkenshoo-21&ascsubtag=dd96a0fe-332d-495e-a94c-8f6f1cfaece6)
+* [http://www.corej2eepatterns.com](http://www.corej2eepatterns.com/BusinessDelegate.htm)
