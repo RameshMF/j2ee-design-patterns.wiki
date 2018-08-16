@@ -37,6 +37,7 @@ The front controller design pattern is used to provide a centralized request han
 
 The front controller software design pattern is listed in several pattern catalogs and related to the design of web applications. It is "a controller that handles all requests for a website", which is a useful structure for web application developers to achieve the flexibility and reuse without code redundancy.
 
+## Structure
 ### Class Diagram
 digram here
 ### Sequence Diagram
@@ -52,7 +53,7 @@ digram here
 
 **View -** A View represents the display returned to the client.
 
-### Source code
+## Implementation
 
 **Step 1 :** Create Views- HomeView, StudentView, ErrorView,DashboardView java classes.
 
