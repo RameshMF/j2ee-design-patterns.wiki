@@ -107,30 +107,30 @@ id="WebApp_ID" version="3.0">
 Step 3: Let's create Value Object Or DTO like _StudentVO.java_.
 ```java
 public class StudentVO {
-  private String id;
-  private String name;
-  
-  //constructor
-  public StudentVO(String id, String name){
-  this.id=id;
-  this.name=name;
-  }
+    private String id;
+    private String name;
 
-  //setters and getters
-  
- public String getId() {
-  return id;
- }
- public void setId(String id) {
-  this.id = id;
- }
+    //constructor
+    public StudentVO(String id, String name) {
+        this.id = id;
+        this.name = name;
+    }
 
- public String getName() {
-  return name;
- }
- public void setName(String name) {
-  this.name = name;
- }
+    //setters and getters
+
+    public String getId() {
+        return id;
+    }
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+    public void setName(String name) {
+        this.name = name;
+    }
 }
 ```
 Now create _Command_ interface.
@@ -143,21 +143,21 @@ _StudentViewCommand_ class which implements _Command_ interface
 ```java
 public class StudentViewCommand implements Command {
 
-@Override
-public String execute(RequestContext requestContext) {
+    @Override
+    public String execute(RequestContext requestContext) {
 
-  String id=null;
-  StudentVO studentVo=null;
-   
-  id=requestContext.getParameter("id");
-  
-  //call delegate and dao 
-  studentVo=new StudentVO(id,"Ramesh");
+        String id = null;
+        StudentVO studentVo = null;
 
-  requestContext.setAttribute("student", studentVo);
-   
-  return "showStudent";
- }
+        id = requestContext.getParameter("id");
+
+        //call delegate and dao 
+        studentVo = new StudentVO(id, "Ramesh");
+
+        requestContext.setAttribute("student", studentVo);
+
+        return "showStudent";
+    }
 
 }
 ```
@@ -168,75 +168,74 @@ import java.util.Map;
 import javax.servlet.http.HttpServletRequest;
 
 public class ContextFactory {
- 
- public RequestContext getContextObject(HttpServletRequest request){
-   Map<String, String[]> requestMap=null;
-   RequestContext requestContext=null;
-   HttpRequestMapper requestMapper=null;
-   
-   requestMapper=new HttpRequestMapper();
-   requestMap=requestMapper.extract(request);
-   requestContext=new RequestContext(request.getRequestURI(),requestMap);
-   
- return requestContext;
-}
 
- public void bindContextObject(HttpServletRequest request,RequestContext requestContext){
-  HttpRequestMapper requestMapper=null;
-  
-  requestMapper=new HttpRequestMapper();
-  requestMapper.bind(request, requestContext.getResponseMap());
- }
+    public RequestContext getContextObject(HttpServletRequest request) {
+        Map < String, String[] > requestMap = null;
+        RequestContext requestContext = null;
+        HttpRequestMapper requestMapper = null;
+
+        requestMapper = new HttpRequestMapper();
+        requestMap = requestMapper.extract(request);
+        requestContext = new RequestContext(request.getRequestURI(), requestMap);
+
+        return requestContext;
+    }
+
+    public void bindContextObject(HttpServletRequest request, RequestContext requestContext) {
+        HttpRequestMapper requestMapper = null;
+
+        requestMapper = new HttpRequestMapper();
+        requestMapper.bind(request, requestContext.getResponseMap());
+    }
 
 }
 ```
 Let's create _RequestContext_ class.
 ```java
-
 import java.util.HashMap;
 import java.util.Map;
 
 public class RequestContext {
- 
- private String requestUri;
- private Map<String, String[]> requestMap;
- private Map<String, Object> responseMap;
 
- public RequestContext(){
-   requestUri=null;
-   requestMap=new HashMap<String, String[]>();
-   responseMap=new HashMap<String, Object>();
- }
+    private String requestUri;
+    private Map < String, String[] > requestMap;
+    private Map < String, Object > responseMap;
 
- public RequestContext(String requestUri, Map<String, String[]> requestMap) {
-   this.requestUri=requestUri;
-   this.requestMap=requestMap;
-   this.responseMap=new HashMap<String, Object>();
- }
+    public RequestContext() {
+        requestUri = null;
+        requestMap = new HashMap < String, String[] > ();
+        responseMap = new HashMap < String, Object > ();
+    }
 
- public String getParameter(String param) {
- String[] val=null;
- if(param != null){
-    val=requestMap.get(param);
- }
- return val[0];
- }
+    public RequestContext(String requestUri, Map < String, String[] > requestMap) {
+        this.requestUri = requestUri;
+        this.requestMap = requestMap;
+        this.responseMap = new HashMap < String, Object > ();
+    }
 
- public void setAttribute(String param, Object value) {
-  responseMap.put(param, value);
- }
+    public String getParameter(String param) {
+        String[] val = null;
+        if (param != null) {
+            val = requestMap.get(param);
+        }
+        return val[0];
+    }
 
- public String getRequestUri() {
- return requestUri;   
- }
+    public void setAttribute(String param, Object value) {
+        responseMap.put(param, value);
+    }
 
- public Map<String, String[]> getRequestMap() {
- return requestMap;   
- } 
+    public String getRequestUri() {
+        return requestUri;
+    }
 
- public Map<String, Object> getResponseMap() {
- return responseMap;   
- }
+    public Map < String, String[] > getRequestMap() {
+        return requestMap;
+    }
+
+    public Map < String, Object > getResponseMap() {
+        return responseMap;
+    }
 
 }
 ```
@@ -249,94 +248,94 @@ import javax.servlet.http.HttpServletResponse;
 
 public class FrontController extends HttpServlet {
 
- private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1 L;
 
- @Override
- protected void service(HttpServletRequest request, HttpServletResponse response) 
-             throws ServletException, IOException{
+    @Override
+    protected void service(HttpServletRequest request, HttpServletResponse response)
+    throws ServletException, IOException {
 
-   String page=null;
-   String view=null;
-   Dispatcher dispatcher=null;
-   RequestContext requestContext=null;
-   ContextFactory contextFactory=null;
-   ApplicationController applicationController=null;
+        String page = null;
+        String view = null;
+        Dispatcher dispatcher = null;
+        RequestContext requestContext = null;
+        ContextFactory contextFactory = null;
+        ApplicationController applicationController = null;
 
-   // plubbing code (security, authorization)
-   
-   // extracting data from protocol
-   contextFactory=new ContextFactory();
-   requestContext=contextFactory.getContextObject(request);
-   
-   applicationController=new ApplicationController();
-   view=applicationController.process(requestContext);
-   
-   // binding data back to protocol
-   contextFactory.bindContextObject(request, requestContext);
-   page=applicationController.mapViewToPage(view);
+        // plubbing code (security, authorization)
 
-   dispatcher=new Dispatcher();
-   dispatcher.dispatch(request, response, page);
- }
+        // extracting data from protocol
+        contextFactory = new ContextFactory();
+        requestContext = contextFactory.getContextObject(request);
+
+        applicationController = new ApplicationController();
+        view = applicationController.process(requestContext);
+
+        // binding data back to protocol
+        contextFactory.bindContextObject(request, requestContext);
+        page = applicationController.mapViewToPage(view);
+
+        dispatcher = new Dispatcher();
+        dispatcher.dispatch(request, response, page);
+    }
 }
 ```
 Step 5 : Create _ApplicationController_ class and respective classes required to demonstrate this pattern.
 ```java
 public class ApplicationController {
 
- public String process(RequestContext requestContext) {
-  String view=null;
-  Command command=null;
-  CommandHelper commandHelper=null;
-  
-  commandHelper=new CommandHelper();
-  command=commandHelper.getCommand(requestContext.getRequestUri());
-  view=command.execute(requestContext);
-  
-  return view;
- }
+    public String process(RequestContext requestContext) {
+        String view = null;
+        Command command = null;
+        CommandHelper commandHelper = null;
 
- public String mapViewToPage(String view) {
-  String page=null;
-  if(view !=null){
-    page="viewStudent.jsp";
-  }
+        commandHelper = new CommandHelper();
+        command = commandHelper.getCommand(requestContext.getRequestUri());
+        view = command.execute(requestContext);
 
-  return page;
- }
+        return view;
+    }
+
+    public String mapViewToPage(String view) {
+        String page = null;
+        if (view != null) {
+            page = "viewStudent.jsp";
+        }
+
+        return page;
+    }
 }
 ```
 ```java
 public class CommandHelper {
 
- public Command getCommand(String uri) {
+    public Command getCommand(String uri) {
 
-  Command command=null;
-  if(uri.contains("studentView.do")){
-     command= new StudentViewCommand();
-  }
+        Command command = null;
+        if (uri.contains("studentView.do")) {
+            command = new StudentViewCommand();
+        }
 
-  return command;
- }
+        return command;
+    }
 
 }
 ```
 ```java
 public class Dispatcher {
 
- public void dispatch(HttpServletRequest request, HttpServletResponse response, String page) {
+    public void dispatch(HttpServletRequest request, HttpServletResponse response, String page) {
 
-  RequestDispatcher rd=null;
+        RequestDispatcher rd = null;
 
-  rd=request.getRequestDispatcher(page);
-  try{
-    rd.forward(request, response);
-  }catch(ServletException e){
-     e.printStackTrace();
-  }catch (IOException e) {
-     e.printStackTrace();
-  }
- }
+        rd = request.getRequestDispatcher(page);
+        try {
+            rd.forward(request, response);
+        } catch (ServletException e) {
+            e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 
 }
 ```
@@ -348,23 +347,23 @@ import javax.servlet.http.HttpServletRequest;
 
 public class HttpRequestMapper {
 
- public Map<String, String[]> extract(HttpServletRequest request) {
-  Map<String, String[]> requestMap=null;
-  requestMap=request.getParameterMap();
+    public Map < String, String[] > extract(HttpServletRequest request) {
+        Map < String, String[] > requestMap = null;
+        requestMap = request.getParameterMap();
 
-  return requestMap;
-  }
+        return requestMap;
+    }
 
-  public void bind(HttpServletRequest request, Map<String, Object> responseMap) {
+    public void bind(HttpServletRequest request, Map < String, Object > responseMap) {
 
-  Set<String> keys=null;
-  keys= responseMap.keySet();
+        Set < String > keys = null;
+        keys = responseMap.keySet();
 
-  for(String param : keys){
-  request.setAttribute(param, responseMap.get(param));
-  }
+        for (String param: keys) {
+            request.setAttribute(param, responseMap.get(param));
+        }
 
- }
+    }
 
 }
 ```
