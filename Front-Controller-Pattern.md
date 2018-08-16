@@ -2,7 +2,9 @@ The front controller design pattern is used to provide a centralized request han
 
 The best example of this pattern is Spring MVC _**org.springframework.web.servlet.DispatcherServlet**_ is a front controller who handles all the user request and processes the request as per there mapping. Let's discuss how _**Front Controller Pattern**_ provides a centralized request handling mechanism so that all requests will be handled by a single handler.
 
-It is hard to understand this pattern so my suggestion is to go to _**source code section**_ and have a look at source code step by step gives you more clarity.This pattern is divided into a number of sections for simplicity like a problem, forces, solution, source code etc.
+It is hard to understand this pattern so my suggestion is to go to _**source code section**_ and have a look at source code step by step gives you more clarity.
+
+This pattern is divided into a number of sections for simplicity like a problem, forces, solution, source code etc.
 
 ## Problem
 
