@@ -5,6 +5,7 @@ _**Business Delegate Pattern**_ is used to decouple presentation tier and busine
 Let's discuss how _**Business Delegate Pattern**_ decouples presentation tier and business tier with a class diagram and source code.
 
 It is hard to understand this pattern so my suggestion is to go to _**source code section**_ and have a look at code step by step gives you more clarity.
+
 | **Table of contents**        | 
 | ------------- |
 |**Problem**|
@@ -16,6 +17,7 @@ It is hard to understand this pattern so my suggestion is to go to _**source cod
 |**Consequences**|
 |**Applicability**|
 |**References**|
+
 This pattern is divided into a number of sections for simplicity like problem, forces, solution etc.
 
 ## Problem 
