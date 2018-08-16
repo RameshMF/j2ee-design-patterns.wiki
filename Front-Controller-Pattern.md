@@ -19,6 +19,7 @@ It is hard to understand this pattern so my suggestion is to go to _**source cod
 |**References**|
 
 
+
 ## Problem
 
 _(Problem section describes the design issues faced by the developer)_
