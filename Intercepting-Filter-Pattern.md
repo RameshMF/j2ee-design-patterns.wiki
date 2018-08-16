@@ -7,13 +7,11 @@ Let's see how the Intercepting Filter Pattern solve the problem with examples. T
 |**Problem**|
 |**Forces**|
 |**Solution**|
-|**Explanation**|
 |**Structure - Class Diagram, Sequence Diagram**|
 |**Participants and Responsibilities**|
 |**Implementation**|
 |**Consequences**|
 |**Applicability**|
-|**Real world examples**|
 |**References**|
 
 ## Problem
