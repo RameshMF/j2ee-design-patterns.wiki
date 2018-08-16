@@ -4,24 +4,20 @@ The best example of this pattern is Spring MVC _**org.springframework.web.servle
 
 It is hard to understand this pattern so my suggestion is to go to _**source code section**_ and have a look at source code step by step gives you more clarity.
 
-| Tables        | Are           | Cool  |
-| ------------- |:-------------:| -----:|
-| col 3 is      | right-aligned | $1600 |
-| col 2 is      | centered      |   $12 |
-| zebra stripes |
-This pattern is divided into a number of sections for simplicity like a problem, forces, solution, source code etc.
-Table of content
-* Problem
-* Forces
-* Solution
-* Explanation
-* Structure - Class Diagram, Sequence Diagram
-* Participants and Responsibilities
-* Implementation
-* Consequences
-* Applicability
-* Real world examples
-* References
+| **Table of contents**        | 
+| ------------- |
+|**Problem**|
+|**Forces**|
+|**Solution**|
+|**Explanation**|
+|**Structure - Class Diagram, Sequence Diagram**|
+|**Participants and Responsibilities**|
+|**Implementation**|
+|**Consequences**|
+|**Applicability**|
+|**Real world examples**|
+|**References**|
+
 
 ## Problem
 
