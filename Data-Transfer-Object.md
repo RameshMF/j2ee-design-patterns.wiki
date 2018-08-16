@@ -1,3 +1,16 @@
+| **Table of contents**        | 
+| ------------- |
+|**Intent/Definition**|
+|**Problem**|
+|**Forces**|
+|**Solution**|
+|**Explanation**|
+|**Structure - Class Diagram, Sequence Diagram**|
+|**Implementation**|
+|**Consequences**|
+|**Applicability**|
+|**References**|
+
 ## Intent
 
 Pass data with multiple attributes in one shot from client to server, to avoid multiple calls to remote server.
