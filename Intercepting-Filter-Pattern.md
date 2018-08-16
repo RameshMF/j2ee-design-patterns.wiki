@@ -1,10 +1,20 @@
-he presentation-tier request handling mechanism receives many different types of requests, which require varied types of processing. Some requests are simply forwarded to the appropriate handler component, while other requests must be modified, audited, or uncompressed before being further processed. One of the best example for Intercepting Filter Pattern is Spring Security's DelegatingFilterProxy , which will intercept the HTTP request and do the authentication check. Spring security build on chain of filters.
+The presentation-tier request handling mechanism receives many different types of requests, which require varied types of processing. Some requests are simply forwarded to the appropriate handler component, while other requests must be modified, audited, or uncompressed before being further processed. One of the best example for Intercepting Filter Pattern is Spring Security's DelegatingFilterProxy , which will intercept the HTTP request and do the authentication check. Spring security build on chain of filters.
 
-Let's see how the Intercepting Filter Pattern solve the problem with examples. This pattern is divided into a number of sections for simplicity like problem, forces, solution etc.
+Let's see how the Intercepting Filter Pattern solve the problem with examples. This pattern is divided into a number of sections for simplicity like problem, forces, solution,implementation etc.
 
-View source code of this pattern on my Github repository.
-
-[https://github.com/RameshMF/j2ee-design-patterns](https://github.com/RameshMF/j2ee-design-patterns)
+| **Table of contents**        | 
+| ------------- |
+|**Problem**|
+|**Forces**|
+|**Solution**|
+|**Explanation**|
+|**Structure - Class Diagram, Sequence Diagram**|
+|**Participants and Responsibilities**|
+|**Implementation**|
+|**Consequences**|
+|**Applicability**|
+|**Real world examples**|
+|**References**|
 
 ## Problem
 
@@ -35,6 +45,7 @@ _(Here solution section describes the solution approach briefly and the solution
 
 Use an Intercepting Filter as a pluggable filter to pre and postprocess requests and responses. A filter manager combines loosely coupled filters in a chain, delegating control to the appropriate filter. In this way, you can add, remove, and combine these filters in various ways without changing existing code.
 
+## Structure
 ### Class Diagram
 
 digram here
@@ -51,7 +62,7 @@ digram here
 **Filter Manager -** Filter Manager manages the filters and Filter Chain.
 **Client -** Client is the object who sends request to the Target object.
 
-## Source Code
+## Implementation
 
 **Step 1 :** Create Filter interface.
 
@@ -390,6 +401,7 @@ public class MultipartEncodeFilter extends
   </filter-mapping>
 ```
 
+The source code of Intercepting Filter Design Pattern is available on GitHub
 ## Consequences
 
 * Centralizes control with loosely coupled handlers
